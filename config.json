@@ -1,0 +1,98 @@
+{
+  "app_name": "Mapa de Instituciones Escolares de la UE",
+  "app_version": "1.0.0",
+  "last_updated": "2026-02-14",
+  "language": "es",
+  "default_zoom": 4,
+  "center_coordinates": {
+    "latitude": 54.5,
+    "longitude": 10
+  },
+  "map_style": "openstreetmap",
+  "colors": {
+    "primary": "#3b82f6",
+    "secondary": "#10b981",
+    "danger": "#ef4444",
+    "warning": "#f97316",
+    "info": "#8b5cf6"
+  },
+  "institution_types": [
+    "Educación Infantil",
+    "Educación Primaria",
+    "Educación Secundaria",
+    "Universidad",
+    "Centro Especial"
+  ],
+  "type_colors": {
+    "Educación Infantil": "#ef4444",
+    "Educación Primaria": "#f97316",
+    "Educación Secundaria": "#3b82f6",
+    "Universidad": "#8b5cf6",
+    "Centro Especial": "#10b981"
+  },
+  "countries": [
+    {
+      "name": "España",
+      "code": "ES",
+      "flag": "🇪🇸"
+    },
+    {
+      "name": "Francia",
+      "code": "FR",
+      "flag": "🇫🇷"
+    },
+    {
+      "name": "Alemania",
+      "code": "DE",
+      "flag": "🇩🇪"
+    },
+    {
+      "name": "Italia",
+      "code": "IT",
+      "flag": "🇮🇹"
+    },
+    {
+      "name": "Países Bajos",
+      "code": "NL",
+      "flag": "🇳🇱"
+    },
+    {
+      "name": "Portugal",
+      "code": "PT",
+      "flag": "🇵🇹"
+    },
+    {
+      "name": "Polonia",
+      "code": "PL",
+      "flag": "🇵🇱"
+    },
+    {
+      "name": "Austria",
+      "code": "AT",
+      "flag": "🇦🇹"
+    },
+    {
+      "name": "Suecia",
+      "code": "SE",
+      "flag": "🇸🇪"
+    },
+    {
+      "name": "Dinamarca",
+      "code": "DK",
+      "flag": "🇩🇰"
+    }
+  ],
+  "features": {
+    "search_enabled": true,
+    "filters_enabled": true,
+    "export_csv_enabled": true,
+    "sidebar_enabled": true,
+    "clustering_enabled": false,
+    "dark_mode_enabled": false
+  },
+  "api": {
+    "data_file": "data.json",
+    "timeout": 5000,
+    "cache_duration": 300000
+  }
+}

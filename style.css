@@ -1,0 +1,346 @@
+/* Variables CSS */
+:root {
+    --primary-color: #3b82f6;
+    --secondary-color: #10b981;
+    --danger-color: #ef4444;
+    --gray-light: #f3f4f6;
+    --gray-medium: #d1d5db;
+    --gray-dark: #1f2937;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+}
+
+.header-content h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-content p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Panel de Control */
+.control-panel {
+    background-color: white;
+    border-bottom: 1px solid var(--gray-medium);
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.controls-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--gray-dark);
+}
+
+.control-group input,
+.control-group select {
+    padding: 0.75rem;
+    border: 2px solid var(--gray-medium);
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.control-group input:focus,
+.control-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.result-count {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+/* Contenedor del Mapa */
+.map-wrapper {
+    display: flex;
+    flex: 1;
+    gap: 1px;
+    background-color: #f0f0f0;
+    overflow: hidden;
+}
+
+.map-container {
+    flex: 1;
+    z-index: 1;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px;
+    background-color: white;
+    border-left: 1px solid var(--gray-medium);
+    overflow-y: auto;
+    padding: 1.5rem;
+    box-shadow: -2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--gray-dark);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Lista de Instituciones */
+.institutions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.institution-item {
+    padding: 1rem;
+    border: 1px solid var(--gray-medium);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--gray-light);
+}
+
+.institution-item:hover {
+    background-color: white;
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow);
+    transform: translateX(5px);
+}
+
+.institution-item.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.institution-item h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+.institution-item .institution-city {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-bottom: 0.25rem;
+}
+
+.institution-item .institution-type {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+}
+
+.institution-item.active .institution-type {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Popup del Mapa */
+.leaflet-popup-content {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.leaflet-popup-content h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--gray-dark);
+    font-size: 1rem;
+}
+
+.leaflet-popup-content p {
+    margin: 0.25rem 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.leaflet-popup-content .type-badge {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* Marcadores del Mapa */
+.marker-cluster {
+    background-clip: padding-box;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 1rem;
+}
+
+.marker-cluster-small {
+    background-color: var(--secondary-color);
+}
+
+.marker-cluster-medium {
+    background-color: var(--primary-color);
+}
+
+.marker-cluster-large {
+    background-color: var(--danger-color);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .map-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 200px;
+        border-left: none;
+        border-top: 1px solid var(--gray-medium);
+        box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .controls-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .controls-wrapper {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .result-count {
+        grid-column: 1 / -1;
+    }
+
+    .sidebar {
+        max-height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1rem;
+    }
+
+    .header-content h1 {
+        font-size: 1.25rem;
+    }
+
+    .header-content p {
+        font-size: 0.85rem;
+    }
+
+    .control-panel {
+        padding: 1rem;
+    }
+
+    .controls-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        max-height: 120px;
+    }
+
+    .institution-item {
+        padding: 0.75rem;
+    }
+}
+
+/* Scrollbar personalizado */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: var(--gray-light);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--gray-medium);
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Sin resultados */
+.no-results {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #999;
+    font-size: 0.95rem;
+}
+
+.no-results svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}

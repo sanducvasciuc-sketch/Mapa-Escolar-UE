@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - Mapa de Instituciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 2px solid #e5e7eb;
+        }
+
+        .section h2 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .institution-item {
+            background: white;
+            padding: 1rem;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 0.75rem;
+            border-radius: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .institution-info {
+            flex: 1;
+        }
+
+        .institution-info h3 {
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .institution-info p {
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin: 0.1rem 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1rem;
+        }
+
+        .btn-group button {
+            width: auto;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .sections {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .institution-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-group {
+                margin-left: 0;
+                margin-top: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Panel Administrador</h1>
+            <p>Gestiona las instituciones escolares de la UE</p>
+            <a href="index.html" class="back-link">← Volver al mapa</a>
+        </header>
+
+        <div class="content">
+            <!-- Estadísticas -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-institutions">0</div>
+                    <div class="stat-label">Total de Instituciones</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-countries">0</div>
+                    <div class="stat-label">Países</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-types">0</div>
+                    <div class="stat-label">Tipos de Institución</div>
+                </div>
+            </div>
+
+            <!-- Alertas -->
+            <div id="alerts"></div>
+
+            <!-- Secciones -->
+            <div class="sections">
+                <!-- Agregar Nueva Institución -->
+                <div class="section">
+                    <h2>➕ Agregar Institución</h2>
+                    <form id="add-form">
+                        <div class="form-group">
+                            <label for="new-nombre">Nombre *</label>
+                            <input type="text" id="new-nombre" placeholder="Nombre de la institución" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-ciudad">Ciudad *</label>
+                            <input type="text" id="new-ciudad" placeholder="Ciudad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-país">País *</label>
+                            <input type="text" id="new-país" placeholder="País" required>
+                        </div>
+                        <div class="two-col">
+                            <div class="form-group">
+                                <label for="new-latitud">Latitud *</label>
+                                <input type="number" id="new-latitud" step="0.0001" placeholder="40.4168" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-longitud">Longitud *</label>
+                                <input type="number" id="new-longitud" step="0.0001" placeholder="-3.7038" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-tipo">Tipo *</label>
+                            <select id="new-tipo" required>
+                                <option value="">Selecciona tipo</option>
+                                <option value="Educación Infantil">Educación Infantil</option>
+                                <option value="Educación Primaria">Educación Primaria</option>
+                                <option value="Educación Secundaria">Educación Secundaria</option>
+                                <option value="Universidad">Universidad</option>
+                                <option value="Centro Especial">Centro Especial</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-teléfono">Teléfono</label>
+                            <input type="tel" id="new-teléfono" placeholder="+34 91 234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-email">Email</label>
+                            <input type="email" id="new-email" placeholder="info@ejemplo.es">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-web">Sitio Web</label>
+                            <input type="url" id="new-web" placeholder="https://www.ejemplo.es">
+                        </div>
+                        <button type="submit">Agregar Institución</button>
+                    </form>
+                </div>
+
+                <!-- Importar/Exportar -->
+                <div class="section">
+                    <h2>💾 Importar/Exportar</h2>
+                    <div class="form-group">
+                        <label for="file-import">Importar JSON</label>
+                        <input type="file" id="file-import" accept=".json" style="padding: 0.5rem;">
+                    </div>
+                    <button onclick="importJSON()">Importar Datos</button>
+                    <button onclick="exportJSON()" class="btn-secondary">Exportar JSON</button>
+                    <button onclick="exportCSV()" class="btn-secondary">Exportar CSV</button>
+                    <button onclick="clearData()" class="btn-danger">Limpiar Todo</button>
+                </div>
+            </div>
+
+            <!-- Lista de Instituciones -->
+            <div class="section" style="grid-column: 1 / -1;">
+                <h2>📋 Instituciones Registradas</h2>
+                <div id="institutions-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let allInstitutions = [];
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadData();
+            updateStats();
+            displayInstitutions();
+            setupEventListeners();
+        });
+
+        async function loadData() {
+            try {
+                const response = await fetch('data.json');
+                const data = await response.json();
+                allInstitutions = data.instituciones;
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error al cargar datos', 'error');
+            }
+        }
+
+        function setupEventListeners() {
+            document.getElementById('add-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                addInstitution();
+            });
+
+            document.getElementById('file-import').addEventListener('change', function() {
+                const file = this.files[0];
+                if (file && file.type === 'application/json') {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const data = JSON.parse(e.target.result);
+                            allInstitutions = data.instituciones || data;
+                            saveData();
+                            displayInstitutions();
+                            updateStats();
+                            showAlert(`Se importaron ${allInstitutions.length} instituciones`, 'success');
+                        } catch (error) {
+                            showAlert('Error al procesar el archivo JSON', 'error');
+                        }
+                    };
+                    reader.readAsText(file);
+                } else {
+                    showAlert('Por favor selecciona un archivo JSON válido', 'error');
+                }
+            });
+        }
+
+        function addInstitution() {
+            const formData = {
+                id: allInstitutions.length + 1,
+                nombre: document.getElementById('new-nombre').value,
+                ciudad: document.getElementById('new-ciudad').value,
+                país: document.getElementById('new-país').value,
+                latitud: parseFloat(document.getElementById('new-latitud').value),
+                longitud: parseFloat(document.getElementById('new-longitud').value),
+                tipo: document.getElementById('new-tipo').value,
+                teléfono: document.getElementById('new-teléfono').value,
+                email: document.getElementById('new-email').value,
+                sitio_web: document.getElementById('new-web').value
+            };
+
+            if (!formData.nombre || !formData.ciudad || !formData.país || !formData.tipo) {
+                showAlert('Por favor completa todos los campos requeridos', 'error');
+                return;
+            }
+
+            allInstitutions.push(formData);
+            saveData();
+            displayInstitutions();
+            updateStats();
+
+            // Limpiar formulario
+            document.getElementById('add-form').reset();
+            showAlert('Institución agregada exitosamente', 'success');
+        }
+
+        function deleteInstitution(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar esta institución?')) {
+                allInstitutions = allInstitutions.filter(inst => inst.id !== id);
+                saveData();
+                displayInstitutions();
+                updateStats();
+                showAlert('Institución eliminada', 'success');
+            }
+        }
+
+        function displayInstitutions() {
+            const container = document.getElementById('institutions-list');
+            
+            if (allInstitutions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 2rem;">No hay instituciones registradas</p>';
+                return;
+            }
+
+            container.innerHTML = allInstitutions.map(inst => `
+                <div class="institution-item">
+                    <div class="institution-info">
+                        <h3>${inst.nombre}</h3>
+                        <p><strong>📍 ${inst.ciudad}, ${inst.país}</strong></p>
+                        <p>${inst.tipo}</p>
+                        <p style="font-size: 0.8rem; color: #999;">Tipo: ${inst.tipo}</p>
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="editInstitution(${inst.id})" class="btn-secondary">Editar</button>
+                        <button onclick="deleteInstitution(${inst.id})" class="btn-danger">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const countries = new Set(allInstitutions.map(i => i.país));
+            const types = new Set(allInstitutions.map(i => i.tipo));
+
+            document.getElementById('total-institutions').textContent = allInstitutions.length;
+            document.getElementById('total-countries').textContent = countries.size;
+            document.getElementById('total-types').textContent = types.size;
+        }
+
+        async function saveData() {
+            // En una aplicación real, esto se guardaría en un servidor
+            // Por ahora solo se puede descargar
+            console.log('Datos actualizados en memoria');
+        }
+
+        function exportJSON() {
+            const data = { instituciones: allInstitutions };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            downloadFile(blob, 'instituciones.json');
+            showAlert('JSON exportado correctamente', 'success');
+        }
+
+        function exportCSV() {
+            let csv = 'ID,Nombre,Ciudad,País,Tipo,Teléfono,Email,Sitio Web,Latitud,Longitud\n';
+            allInstitutions.forEach(inst => {
+                csv += `${inst.id},"${inst.nombre}","${inst.ciudad}","${inst.país}","${inst.tipo}","${inst.teléfono}","${inst.email}","${inst.sitio_web}",${inst.latitud},${inst.longitud}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            downloadFile(blob, 'instituciones.csv');
+            showAlert('CSV exportado correctamente', 'success');
+        }
+
+        function importJSON() {
+            document.getElementById('file-import').click();
+        }
+
+        function downloadFile(blob, filename) {
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+
+        function clearData() {
+            if (confirm('⚠️  ¿Estás seguro? Esto eliminará TODAS las instituciones.')) {
+                if (confirm('Esta acción no se puede deshacer. ¿Continuar?')) {
+                    allInstitutions = [];
+                    saveData();
+                    displayInstitutions();
+                    updateStats();
+                    showAlert('Todos los datos han sido eliminados', 'info');
+                }
+            }
+        }
+
+        function editInstitution(id) {
+            alert('La funcionalidad de edición estará disponible pronto.');
+        }
+
+        function showAlert(message, type = 'info') {
+            const alertsContainer = document.getElementById('alerts');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertsContainer.appendChild(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

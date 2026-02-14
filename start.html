@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto - Mapa de Instituciones Escolares</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .quick-start {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+
+        .quick-start h2 {
+            color: #92400e;
+            margin-bottom: 1rem;
+        }
+
+        .quick-start .buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-start a {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #f59e0b;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .quick-start a:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .file-list {
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .file-list h3 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .file-item {
+            padding: 0.75rem 1rem;
+            background: white;
+            border-left: 3px solid #3b82f6;
+            margin-bottom: 0.5rem;
+            border-radius: 0.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-item .name {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .file-item .desc {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+
+        .feature .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature strong {
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        section {
+            margin: 2rem 0;
+        }
+
+        section h2 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            background: #f0f4ff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .tech-stack li {
+            color: #1f2937;
+            margin: 0.5rem 0;
+            list-style: none;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .tech-stack li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        code {
+            background: #f3f4f6;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            color: #d97706;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-start .buttons {
+                flex-direction: column;
+            }
+
+            .quick-start a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Mapa de Instituciones Escolares de la UE</h1>
+            <p>Una plataforma interactiva para explorar y gestionar educación en Europa</p>
+        </header>
+
+        <div class="content">
+            <!-- Quick Start -->
+            <div class="quick-start">
+                <h2>🚀 Comienza Ahora</h2>
+                <p style="margin-bottom: 1rem;">Elige cómo deseas abrir la aplicación:</p>
+                <div class="buttons">
+                    <a href="index.html" target="_blank">📍 Abrir Mapa Interactivo</a>
+                    <a href="admin.html" target="_blank">⚙️ Panel Administrador</a>
+                    <a href="QUICKSTART.md">⚡ Guía Rápida</a>
+                    <a href="README.md">📖 Documentación Completa</a>
+                </div>
+            </div>
+
+            <!-- Características -->
+            <section>
+                <h2>✨ Características Principales</h2>
+                <div class="features">
+                    <div class="feature">
+                        <div class="icon">🗺️</div>
+                        <strong>Mapa Interactivo</strong>
+                        Con Leaflet.js
+                    </div>
+                    <div class="feature">
+                        <div class="icon">🔍</div>
+                        <strong>Búsqueda Instantánea</strong>
+                        En tiempo real
+                    </div>
+                    <div class="feature">
+                        <div class="icon">🌍</div>
+                        <strong>Filtros Avanzados</strong>
+                        Por país y tipo
+                    </div>
+                    <div class="feature">
+                        <div class="icon">📱</div>
+                        <strong>Responsivo</strong>
+                        PC, tablet, móvil
+                    </div>
+                    <div class="feature">
+                        <div class="icon">⚙️</div>
+                        <strong>Panel Admin</strong>
+                        Gestión completa
+                    </div>
+                    <div class="feature">
+                        <div class="icon">💾</div>
+                        <strong>Importar/Exportar</strong>
+                        JSON y CSV
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estructura del Proyecto -->
+            <section>
+                <h2>📁 Archivos del Proyecto</h2>
+                <div class="file-list">
+                    <div class="file-item">
+                        <div>
+                            <div class="name">📄 index.html</div>
+                            <div class="desc">Página principal con el mapa interactivo</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">🎨 style.css</div>
+                            <div class="desc">Estilos y diseño responsive</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">⚙️ script.js</div>
+                            <div class="desc">Lógica de filtros, búsqueda y mapas</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">⚙️ admin.html</div>
+                            <div class="desc">Panel de administración y gestión</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">💾 data.json</div>
+                            <div class="desc">Base de datos con 20+ instituciones</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">⚙️ config.json</div>
+                            <div class="desc">Configuración de la aplicación</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">🐍 server.py</div>
+                            <div class="desc">Servidor HTTP local (opcional)</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">🐍 generate_institutions.py</div>
+                            <div class="desc">Generador de instituciones de ejemplo</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">📖 README.md</div>
+                            <div class="desc">Documentación completa</div>
+                        </div>
+                    </div>
+                    <div class="file-item">
+                        <div>
+                            <div class="name">⚡ QUICKSTART.md</div>
+                            <div class="desc">Guía de inicio rápido</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estadísticas -->
+            <section>
+                <h2>📊 Estado Actual</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Instituciones</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Países</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Tipos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Funcional</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tecnologías -->
+            <section>
+                <h2>🛠️ Tecnologías Utilizadas</h2>
+                <div class="tech-stack">
+                    <ul>
+                        <li><strong>HTML5</strong> - Estructura y semántica web</li>
+                        <li><strong>CSS3</strong> - Estilos responsive y modernos</li>
+                        <li><strong>JavaScript Vanilla</strong> - Lógica sin dependencias</li>
+                        <li><strong>Leaflet.js</strong> - Librería de mapas interactivos</li>
+                        <li><strong>OpenStreetMap</strong> - Datos cartográficos</li>
+                        <li><strong>JSON</strong> - Formato de datos</li>
+                        <li><strong>Python (opcional)</strong> - Servidor y generación de datos</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Cómo Usar -->
+            <section>
+                <h2>🚀 Cómo Usar</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Opción 1: Abrir Directamente</h3>
+                        <p>
+                            Abre <code>index.html</code> en tu navegador. 
+                            No necesita instalación ni servidor.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Opción 2: Con Servidor Local</h3>
+                        <p>
+                            Ejecuta: <code>python server.py</code>
+                            Se abrirá automáticamente en localhost:8000
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Agregar Instituciones</h3>
+                        <p>
+                            Edita <code>data.json</code> o usa el 
+                            panel administrador en <code>admin.html</code>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Acciones -->
+            <section>
+                <h2>📌 Próximos Pasos</h2>
+                <div class="button-group">
+                    <a href="index.html" class="btn btn-primary" target="_blank">
+                        🗺️ Abrir Mapa Ahora
+                    </a>
+                    <a href="admin.html" class="btn btn-secondary" target="_blank">
+                        ⚙️ Panel Admin
+                    </a>
+                </div>
+            </section>
+
+            <!-- Requisitos -->
+            <section>
+                <h2>✅ Requisitos</h2>
+                <div class="tech-stack">
+                    <ul>
+                        <li>Navegador web moderno (Chrome, Firefox, Edge, Safari)</li>
+                        <li>JavaScript habilitado en el navegador</li>
+                        <li>Conexión a Internet (para mapas y recursos)</li>
+                        <li>¡Eso es todo! No requiere instalación</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>🗺️ Mapa de Instituciones Escolares de la UE</p>
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">
+                Creado: Febrero 2026 | Versión: 1.0.0
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

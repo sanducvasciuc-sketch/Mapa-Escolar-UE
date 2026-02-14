@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Instituciones Escolares - UE</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    
+    <!-- Leaflet Search -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-search/2.9.6/leaflet-search.min.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🗺️ Mapa de Instituciones Escolares de la UE</h1>
+                <p>Descubre centros educativos e instituciones de infancia en Europa</p>
+            </div>
+        </header>
+
+        <!-- Panel de Control -->
+        <div class="control-panel">
+            <div class="controls-wrapper">
+                <!-- Búsqueda -->
+                <div class="control-group">
+                    <label for="search">🔍 Buscar institución:</label>
+                    <input type="text" id="search" placeholder="Nombre, ciudad o país...">
+                </div>
+
+                <!-- Filtro por País -->
+                <div class="control-group">
+                    <label for="country-filter">🌍 País:</label>
+                    <select id="country-filter">
+                        <option value="">Todos los países</option>
+                    </select>
+                </div>
+
+                <!-- Filtro por Tipo -->
+                <div class="control-group">
+                    <label for="type-filter">📚 Tipo:</label>
+                    <select id="type-filter">
+                        <option value="">Todos los tipos</option>
+                        <option value="Educación Infantil">Educación Infantil</option>
+                        <option value="Educación Primaria">Educación Primaria</option>
+                        <option value="Educación Secundaria">Educación Secundaria</option>
+                        <option value="Universidad">Universidad</option>
+                        <option value="Centro Especial">Centro Especial</option>
+                    </select>
+                </div>
+
+                <!-- Contador -->
+                <div class="control-group">
+                    <span id="result-count" class="result-count">0 instituciones encontradas</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor del Mapa -->
+        <div class="map-wrapper">
+            <div id="map" class="map-container"></div>
+            
+            <!-- Panel Lateral de Información -->
+            <div class="sidebar">
+                <h3>📋 Lista de Instituciones</h3>
+                <div id="institutions-list" class="institutions-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    
+    <!-- Leaflet Search -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-search/2.9.6/leaflet-search.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
